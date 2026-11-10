@@ -1,4 +1,5 @@
 ---
+name: droply-publish
 description: Put a web page, site folder, document or file online with Droply and get a shareable link (name.droply.page). Use when the user asks to publish, deploy, host or share something on disk as a link, to update a page that is already on Droply, or to list, rename, password-protect or delete their Droply projects.
 ---
 

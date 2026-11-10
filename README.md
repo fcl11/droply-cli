@@ -33,7 +33,7 @@ Then ask for what you want:
 
 Claude runs the tool for you and replies with the link. The first time, your browser opens a Droply page where you sign in and click Allow.
 
-Prefer just the skill? Copy the `skills/publish` folder to `~/.claude/skills/droply`.
+Prefer just the skill? Copy the `skills/droply-publish` folder to `~/.claude/skills/`.
 
 ## Use it from the terminal
 
