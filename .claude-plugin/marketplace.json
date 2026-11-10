@@ -1,0 +1,12 @@
+{
+  "name": "droply",
+  "description": "Publish pages and files to a link with Droply",
+  "owner": { "name": "Droply", "url": "https://droply.so" },
+  "plugins": [
+    {
+      "name": "droply",
+      "source": "./",
+      "description": "Put a page, site folder or file online and get a shareable link (name.droply.page)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "droply-cli",
+  "version": "0.1.0",
+  "description": "Put a file or folder online and get a link. Command-line tool and Claude Code skill for Droply.",
+  "type": "module",
+  "bin": { "droply": "skills/publish/scripts/droply.mjs" },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/fcl11/droply-cli.git" },
+  "homepage": "https://droply.so",
+  "license": "MIT",
+  "keywords": ["droply", "hosting", "deploy", "static-site", "cli", "claude-code", "skill"]
+}

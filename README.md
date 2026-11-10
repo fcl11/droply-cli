@@ -1,0 +1,112 @@
+# Droply CLI and Claude Code skill
+
+Put a file or a folder online and get a link like `spring-menu.droply.page`. One command, no config file, no dependencies.
+
+```bash
+npx github:fcl11/droply-cli publish ./my-site --name my-site
+# Published: https://my-site.droply.page
+```
+
+[Droply](https://droply.so) hosts static pages and files: HTML, sites with CSS, JavaScript and images, PDFs, Markdown, CSV and more. This repo holds two ways to use it from a terminal:
+
+- a **command-line tool** (`droply`), one file of plain Node
+- a **skill for Claude Code**, so you can say "put this online" and get the link back
+
+A free Droply account is enough for both.
+
+## Use it in Claude Code
+
+Install the plugin:
+
+```bash
+claude plugin marketplace add fcl11/droply-cli
+claude plugin install droply@droply
+```
+
+Then ask for what you want:
+
+> Publish the `dist` folder as `spring-menu`.
+>
+> Update spring-menu with the new prices.
+>
+> Put a password on it.
+
+Claude runs the tool for you and replies with the link. The first time, your browser opens a Droply page where you sign in and click Allow.
+
+Prefer just the skill? Copy the `skills/publish` folder to `~/.claude/skills/droply`.
+
+## Use it from the terminal
+
+You need Node 18 or newer.
+
+```bash
+# run without installing
+npx github:fcl11/droply-cli <command>
+
+# or install the `droply` command
+npm install -g github:fcl11/droply-cli
+```
+
+```
+droply login                         Sign in with your browser
+droply publish <path>                Publish a file or folder, print its link
+    --name <name>                    Address: <name>.droply.page. If you already have a
+                                     project with this name, it is updated instead
+    --password <password>            Visitors must enter this password (Plus and up)
+droply update <project> <path>       Replace a project's content. The link stays the same
+droply list                          Your projects and their links
+droply info <project>                One project: link, access, views
+droply set <project>                 Change settings:
+    --name <new-name>                Rename (the old link stops working)
+    --password <password>            Set a password
+    --public                         Remove the password
+    --hide | --show                  Ask search engines not to list it, or allow it again
+droply delete <project>              Move a project to the trash (restorable for 7 days)
+droply logout                        Forget the saved sign-in on this machine
+```
+
+`<project>` is a name (`spring-menu`), a link or an id. Add `--json` to any command for machine-readable output.
+
+### Publish again, keep the link
+
+Give the project a name. Running the same command later replaces the content, and the link you already shared shows the new version:
+
+```bash
+droply publish ./dist --name spring-menu
+```
+
+### What gets uploaded
+
+A single file, or everything in the folder except dotfiles (`.git`, `.env`) and `node_modules`. A website needs an `index.html` at the top of the folder. Droply serves files as they are, so run your build first and publish the output folder.
+
+### Signing in
+
+`droply login` opens your browser and saves the sign-in in `~/.config/droply/auth.json`, readable only by you. On a remote machine, open the printed link on your own computer, click Allow, then paste the address the browser ends up on back into the terminal.
+
+For CI and servers, skip the browser and set an API key instead (Droply dashboard, Account, Developer; Plus plan and up):
+
+```bash
+DROPLY_API_KEY=drp_... droply publish ./dist --name docs
+```
+
+## Limits
+
+- Free accounts have 1 project and 10 MB. [What each plan includes](https://droply.so/help/plans-and-limits).
+- One publish carries up to 70 MB. Upload larger projects at [droply.so](https://droply.so).
+- Everything you publish is public to anyone with the link, unless you set a password.
+
+## How it works
+
+The tool calls Droply's MCP server at `https://droply.so/mcp`, the same one behind the [Droply connector for Claude](https://claude.ai/directory/droply), with the standard OAuth sign-in. If you'd rather give an assistant the tools directly, add the connector:
+
+```bash
+claude mcp add --transport http droply https://droply.so/mcp
+```
+
+There is also a REST API: [docs.droply.so](https://docs.droply.so).
+
+## About
+
+Made and maintained by the maker of Droply. Questions and bugs: open an issue here or write to [droply.so/contact](https://droply.so/contact).
+
+MIT licence.
