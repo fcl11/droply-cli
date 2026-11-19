@@ -89,6 +89,18 @@ For CI and servers, skip the browser and set an API key instead (Droply dashboar
 DROPLY_API_KEY=drp_... droply publish ./dist --name docs
 ```
 
+## In GitHub Actions
+
+To publish a folder on every push, use [fcl11/deploy-to-droply](https://github.com/fcl11/deploy-to-droply):
+
+```yaml
+- uses: fcl11/deploy-to-droply@v1
+  with:
+    api-key: ${{ secrets.DROPLY_API_KEY }}
+    name: my-docs
+    path: ./dist
+```
+
 ## Limits
 
 - Free accounts have 1 project and 10 MB. [What each plan includes](https://droply.so/help/plans-and-limits).
