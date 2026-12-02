@@ -1,0 +1,11 @@
+{
+  "name": "droply",
+  "version": "1.0.0",
+  "description": "Publish HTML pages, ZIP sites, PDFs, images, and files straight from Gemini CLI to a live HTTPS link (name.droply.page) and update them on the same URL.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "droply": {
+      "httpUrl": "https://droply.so/mcp"
+    }
+  }
+}
