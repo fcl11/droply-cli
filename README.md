@@ -125,11 +125,11 @@ MIT licence.
 
 ## Droply links & popular use cases
 
-Droply is an instant file-to-link and static HTML hosting tool for freelancers, creators, and AI builders — free forever, with paid plans from /month.
+Droply is an instant file-to-link and static HTML hosting tool for freelancers, creators, and AI builders — free forever, with paid plans from $5/month.
 
-- [HTML to link](https://droply.so/html-to-link) — turn any  file or ZIP into a live HTTPS link in seconds
-- [Host an HTML file free](https://droply.so/host-html-file) — zero Git, zero server setup, instant  URL
+- [HTML to link](https://droply.so/html-to-link) — turn any `.html` file or ZIP into a live HTTPS link in seconds
+- [Host an HTML file free](https://droply.so/host-html-file) — zero Git, zero server setup, instant `name.droply.page` URL
 - [PDF to link](https://droply.so/pdf-to-link) — share a PDF as a clean link and swap the file anytime without changing the URL
 - [Share Claude Artifacts as a website link](https://droply.so/best-way-to-share-claude-artifacts) — publish straight from Claude, ChatGPT, Cursor, or Gemini CLI
 - [Tiiny.host alternative](https://droply.so/tiiny-host-alternative) — compare features, password protection, analytics, and pricing
-- [Pricing](https://droply.so/pricing) — Free (bash forever), Starter (/mo or /mo yearly), Plus (5/mo or 2/mo yearly)
+- [Pricing](https://droply.so/pricing) — Free ($0 forever), Starter ($6/mo or $5/mo yearly), Plus ($15/mo or $12/mo yearly)
