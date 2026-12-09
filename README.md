@@ -122,3 +122,14 @@ There is also a REST API: [docs.droply.so](https://docs.droply.so).
 Made and maintained by the maker of Droply. Questions and bugs: open an issue here or write to [droply.so/contact](https://droply.so/contact).
 
 MIT licence.
+
+## Droply links & popular use cases
+
+Droply is an instant file-to-link and static HTML hosting tool for freelancers, creators, and AI builders — free forever, with paid plans from /month.
+
+- [HTML to link](https://droply.so/html-to-link) — turn any  file or ZIP into a live HTTPS link in seconds
+- [Host an HTML file free](https://droply.so/host-html-file) — zero Git, zero server setup, instant  URL
+- [PDF to link](https://droply.so/pdf-to-link) — share a PDF as a clean link and swap the file anytime without changing the URL
+- [Share Claude Artifacts as a website link](https://droply.so/best-way-to-share-claude-artifacts) — publish straight from Claude, ChatGPT, Cursor, or Gemini CLI
+- [Tiiny.host alternative](https://droply.so/tiiny-host-alternative) — compare features, password protection, analytics, and pricing
+- [Pricing](https://droply.so/pricing) — Free (bash forever), Starter (/mo or /mo yearly), Plus (5/mo or 2/mo yearly)
