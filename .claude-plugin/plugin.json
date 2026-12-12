@@ -1,11 +1,24 @@
 {
   "name": "droply",
   "displayName": "Droply",
-  "version": "0.1.0",
-  "description": "Put a page, site folder or file online and get a shareable link (name.droply.page), without leaving Claude Code",
-  "author": { "name": "Droply", "url": "https://droply.so" },
+  "version": "0.2.0",
+  "description": "Put a page, site folder or file online and get a shareable link (name.droply.page), without leaving Claude Code. Adds the Droply MCP server and the droply-publish skill.",
+  "author": {
+    "name": "Droply",
+    "url": "https://droply.so"
+  },
   "homepage": "https://droply.so",
   "repository": "https://github.com/fcl11/droply-cli",
   "license": "MIT",
-  "keywords": ["hosting", "deploy", "publish", "static-site", "share", "html"]
+  "keywords": [
+    "deploy",
+    "hosting",
+    "html",
+    "mcp",
+    "mcp-server",
+    "publish",
+    "remote-mcp",
+    "share",
+    "static-site"
+  ]
 }

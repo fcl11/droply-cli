@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "so.droply/droply",
+  "title": "Droply",
+  "description": "Publish pages, documents and files as shareable links, and update them without changing the link.",
+  "websiteUrl": "https://droply.so/?utm_source=mcp_registry&utm_medium=referral&utm_campaign=mcp_directory",
+  "repository": {
+    "url": "https://github.com/fcl11/droply-cli",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://droply.so/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://droply.so/mcp"
+    }
+  ]
+}

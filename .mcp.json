@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "droply": {
+      "type": "http",
+      "url": "https://droply.so/mcp"
+    }
+  }
+}

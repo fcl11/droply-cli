@@ -1,4 +1,4 @@
-# Droply CLI and Claude Code skill
+# Droply: MCP server, CLI and Claude Code plugin
 
 Put a file or a folder online and get a link like `spring-menu.droply.page`. One command, no config file, no dependencies.
 
@@ -12,7 +12,42 @@ npx github:fcl11/droply-cli publish ./my-site --name my-site
 - a **command-line tool** (`droply`), one file of plain Node
 - a **skill for Claude Code**, so you can say "put this online" and get the link back
 
-A free Droply account is enough for both.
+And Droply's **remote MCP server**, `https://droply.so/mcp`, gives any AI assistant the same tools. A free Droply account is enough for all of them.
+
+## MCP server
+
+Droply is a hosted (remote) MCP server: nothing to install or run. It is listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io/) as `so.droply/droply` and in the [Claude connector directory](https://claude.ai/directory/droply).
+
+- **URL:** `https://droply.so/mcp` (Streamable HTTP)
+- **Sign-in:** OAuth 2.1 with your Droply account (dynamic client registration), or an API key sent as `Authorization: Bearer drp_...`
+
+| Client | How to add it |
+| --- | --- |
+| Claude Code | `claude mcp add --transport http droply https://droply.so/mcp`, or install the plugin below (it adds the server and the skill) |
+| Claude.ai and Claude Desktop | Settings → Connectors → find Droply, or add a custom connector with `https://droply.so/mcp` |
+| ChatGPT | Settings → Apps & Connectors → add a custom connector with `https://droply.so/mcp` |
+| Cursor | `~/.cursor/mcp.json`: `{"mcpServers": {"droply": {"url": "https://droply.so/mcp"}}}` |
+| VS Code | `.vscode/mcp.json`: `{"servers": {"droply": {"type": "http", "url": "https://droply.so/mcp"}}}` |
+
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `publish` | Publishes a page, document or files and returns the link |
+| `update_project` | Replaces a project's content; the link stays the same |
+| `list_projects` | Lists your live projects |
+| `get_project` | One project's link, views, access and files |
+| `update_project_settings` | Rename, set or remove a password, hide from search |
+| `delete_project` | Moves a project to the trash (restorable for 7 days) |
+
+### Example prompts
+
+- "Make a one-page menu for my café and put it online with Droply."
+- "Publish this HTML as client-preview and protect it with a password."
+- "Update my spring-menu page with the new prices."
+- "Which Droply projects do I have, and how many views do they have?"
+
+The registry manifest is in [`server.json`](server.json).
 
 ## Use it in Claude Code
 
