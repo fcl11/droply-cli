@@ -1,7 +1,7 @@
 {
   "name": "droply-cli",
   "version": "0.1.0",
-  "description": "Put a file or folder online and get a link. Command-line tool and Claude Code skill for Droply.",
+  "description": "CLI, MCP server, and Claude Code skill for droply.so. Turn HTML files, ZIP websites, PDFs, images, audio, and AI-made pages into shareable HTTPS links at name.droply.page.",
   "type": "module",
   "bin": { "droply": "skills/droply-publish/scripts/droply.mjs" },
   "engines": { "node": ">=18" },

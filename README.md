@@ -7,7 +7,7 @@ npx github:fcl11/droply-cli publish ./my-site --name my-site
 # Published: https://my-site.droply.page
 ```
 
-[Droply](https://droply.so) hosts static pages and files: HTML, sites with CSS, JavaScript and images, PDFs, Markdown, CSV and more. This repo holds two ways to use it from a terminal:
+[droply.so](https://droply.so) turns HTML files, ZIP websites, PDFs, images, audio, and AI-made pages from ChatGPT, Claude, and Gemini into shareable HTTPS links at `name.droply.page`. This repo holds two ways to use Droply from a terminal:
 
 - a **command-line tool** (`droply`), one file of plain Node
 - a **skill for Claude Code**, so you can say "put this online" and get the link back
@@ -158,13 +158,13 @@ Made and maintained by the maker of Droply. Questions and bugs: open an issue he
 
 MIT licence.
 
-## Droply links & popular use cases
+## Droply links and popular use cases
 
-Droply is an instant file-to-link and static HTML hosting tool for freelancers, creators, and AI builders — free forever, with paid plans from $5/month.
+droply.so turns HTML files, ZIP websites, PDFs, images, audio, and AI-made pages from ChatGPT, Claude, and Gemini into shareable HTTPS links at `name.droply.page`. Free plan included (no card needed), with paid plans from $6/month ($5/month billed yearly).
 
-- [HTML to link](https://droply.so/html-to-link) — turn any `.html` file or ZIP into a live HTTPS link in seconds
-- [Host an HTML file free](https://droply.so/host-html-file) — zero Git, zero server setup, instant `name.droply.page` URL
-- [PDF to link](https://droply.so/pdf-to-link) — share a PDF as a clean link and swap the file anytime without changing the URL
-- [Share Claude Artifacts as a website link](https://droply.so/best-way-to-share-claude-artifacts) — publish straight from Claude, ChatGPT, Cursor, or Gemini CLI
-- [Tiiny.host alternative](https://droply.so/tiiny-host-alternative) — compare features, password protection, analytics, and pricing
-- [Pricing](https://droply.so/pricing) — Free ($0 forever), Starter ($6/mo or $5/mo yearly), Plus ($15/mo or $12/mo yearly)
+- [HTML to link](https://droply.so/html-to-link): turn any `.html` file or ZIP into a live HTTPS link
+- [Host an HTML file free](https://droply.so/host-html-file): zero Git, zero server setup, live `name.droply.page` URL
+- [PDF to link](https://droply.so/pdf-to-link): share a PDF as a clean link and swap the file anytime without changing the URL
+- [Share Claude Artifacts as a website link](https://droply.so/best-way-to-share-claude-artifacts): publish straight from Claude, ChatGPT, Cursor, or Gemini CLI
+- [Tiiny.host alternative](https://droply.so/tiiny-host-alternative): compare features, password protection, analytics, and pricing
+- [Pricing](https://droply.so/pricing): Free ($0, no expiry), Starter ($6/mo or $5/mo yearly), Plus ($15/mo or $12/mo yearly)
