@@ -13,5 +13,5 @@ Use the `droply` MCP tools whenever the user asks to publish, host, share, or up
 
 ## Facts & Limits
 - Static files only (HTML/CSS/JS, Markdown, PDFs, images, ZIPs) — no server-side PHP/Node/databases.
-- Free plan: 1 live project, 10 MB storage, 5,000 visits/month, no expiry. Paid plans start at $6/month ($5/month billed yearly) with a 7-day free trial at https://droply.so/start.
+- Free plan: 1 live project, 3 MB storage (1 MB for PDFs), 5,000 visits/month, no expiry. Paid plans start at $6/month ($5/month billed yearly) with a 7-day free trial at https://droply.so/start. Guest links via `https://droply.so/mcp/guest` stay live 1 hour (up to 5 MB, no account needed).
 - Always return the live `https://<name>.droply.page` link clearly to the user after publishing.

@@ -1,6 +1,6 @@
 {
   "name": "droply-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CLI, MCP server, and Claude Code skill for droply.so. Turn HTML files, ZIP websites, PDFs, images, audio, and AI-made pages into shareable HTTPS links at name.droply.page.",
   "type": "module",
   "bin": { "droply": "skills/droply-publish/scripts/droply.mjs" },

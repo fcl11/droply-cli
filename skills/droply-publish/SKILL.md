@@ -17,7 +17,7 @@ The script sits at `scripts/droply.mjs` next to this file.
 
 | Command | What it does |
 |---|---|
-| `publish <path> [--name <name>] [--password <pw>]` | Publishes a file or folder and prints the link. With `--name`, the link is `<name>.droply.page`; if the user already has a project with that name, it is updated instead |
+| `publish <path> [--guest] [--name <name>] [--password <pw>]` | Publishes a file or folder and prints the link. With `--guest`, creates a 1-hour preview link without signing in (up to 5 MB). With `--name`, the link is `<name>.droply.page`; if the user already has a project with that name, it is updated instead |
 | `update <project> <path>` | Replaces a project's content. The link stays the same |
 | `list` | The user's projects and links |
 | `info <project>` | One project: link, access, views |
@@ -43,7 +43,7 @@ If no browser can open where you run commands (a remote machine, a container), a
 
 ## Limits to know
 
-- A free account has 1 project and 10 MB. If publishing fails because of the project limit, offer to update the existing project (`list` shows it) and don't delete anything without asking.
+- A free account has 1 project and 3 MB storage (1 MB for PDFs). Use `--guest` for a zero-signup 1-hour preview up to 5 MB. If publishing fails because of the project limit, offer to update the existing project (`list` shows it) and don't delete anything without asking.
 - Passwords need the Plus plan or higher.
 - One publish can carry up to 70 MB. Larger projects go through https://droply.so.
 - What each plan includes: https://droply.so/help/plans-and-limits

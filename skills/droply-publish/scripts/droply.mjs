@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const BASE = (process.env.DROPLY_URL || "https://droply.so").replace(/\/+$/, "");
 const AUTH_FILE = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "droply", "auth.json");
 const LOGIN_TIMEOUT_MS = 5 * 60_000;
@@ -22,6 +22,7 @@ const HELP = `droply ${VERSION}: put a file or folder online and get a link
 Usage
   droply login                         Sign in with your browser (free account works)
   droply publish <path>                Publish a file or folder, print its link
+      --guest                          Zero-signup 1-hour preview link (up to 5 MB, no login)
       --name <name>                    Address: <name>.droply.page. If you already have a
                                        project with this name, it is updated instead
       --password <password>            Visitors must enter this password (Plus and up)
@@ -49,7 +50,7 @@ const fail = (message) => { throw new Fail(message); };
 
 // ── Arguments ─────────────────────────────────────────────
 const VALUE_FLAGS = new Set(["name", "password"]);
-const SWITCHES = new Set(["json", "public", "hide", "show", "no-browser", "help", "version"]);
+const SWITCHES = new Set(["json", "guest", "public", "hide", "show", "no-browser", "help", "version"]);
 
 function parseArgs(argv) {
   const flags = {};
@@ -264,9 +265,28 @@ async function readFiles(target) {
   return Promise.all(found.map(async (f) => ({ path: f.path, content: (await fs.readFile(f.abs)).toString("base64"), encoding: "base64" })));
 }
 
+async function callGuest(files) {
+  const res = await fetch(`${BASE}/mcp/guest`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "publish", arguments: { files } } }),
+  });
+  if (res.status === 413) fail("That's too large for a guest link (max 5 MB). Sign in with droply login for larger uploads.");
+  const msg = await res.json().catch(() => null);
+  if (!msg) fail(`Droply returned an unexpected response (HTTP ${res.status}). Try again in a moment.`);
+  if (msg.error) fail(msg.error.message || "Guest publish failed");
+  const text = (msg.result?.content || []).map((c) => c.text).filter(Boolean).join("\n");
+  if (msg.result?.isError) fail(text || "Guest publish failed");
+  return { text, data: msg.result?.structuredContent || {} };
+}
+
 // ── Commands ──────────────────────────────────────────────
 async function publish([target], flags) {
   const files = await readFiles(target);
+  if (flags.guest) {
+    if (flags.name || flags.password) fail("--guest links use a random address and don't take --name or --password. Run droply login to use those.");
+    return callGuest(files);
+  }
   const name = flags.name?.toLowerCase();
   if (name) {
     const { data } = await call("list_projects");

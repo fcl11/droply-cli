@@ -3,6 +3,10 @@
 Put a file or a folder online and get a link like `spring-menu.droply.page`. One command, no config file, no dependencies.
 
 ```bash
+# Instant 1-hour preview link without an account (max 5 MB)
+npx github:fcl11/droply-cli publish ./my-site --guest
+
+# Or sign in and keep it forever
 npx github:fcl11/droply-cli publish ./my-site --name my-site
 # Published: https://my-site.droply.page
 ```
@@ -85,6 +89,7 @@ npm install -g github:fcl11/droply-cli
 ```
 droply login                         Sign in with your browser
 droply publish <path>                Publish a file or folder, print its link
+    --guest                          Zero-signup 1-hour preview link (up to 5 MB, no login)
     --name <name>                    Address: <name>.droply.page. If you already have a
                                      project with this name, it is updated instead
     --password <password>            Visitors must enter this password (Plus and up)
@@ -138,7 +143,7 @@ To publish a folder on every push, use [fcl11/deploy-to-droply](https://github.c
 
 ## Limits
 
-- Free accounts have 1 project and 10 MB. [What each plan includes](https://droply.so/help/plans-and-limits).
+- Free accounts have 1 project and 3 MB storage (1 MB for PDFs). Guest `--guest` links stay live for 1 hour (up to 5 MB). [What each plan includes](https://droply.so/help/plans-and-limits).
 - One publish carries up to 70 MB. Upload larger projects at [droply.so](https://droply.so).
 - Everything you publish is public to anyone with the link, unless you set a password.
 
