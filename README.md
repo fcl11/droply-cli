@@ -53,6 +53,26 @@ Droply is a hosted (remote) MCP server: nothing to install or run. It is listed 
 
 The registry manifest is in [`server.json`](server.json).
 
+### Local stdio MCP server (`droply-mcp`)
+
+For clients that prefer a local stdio MCP command (Claude Desktop, Cursor, Windsurf, Cline), run `bin/droply-mcp.mjs` (`npx -y droply-mcp` once published to npm, or `npx -y github:fcl11/droply-cli#main` via `droply-mcp`):
+
+```json
+{
+  "mcpServers": {
+    "droply": {
+      "command": "npx",
+      "args": ["-y", "droply-mcp"],
+      "env": {
+        "DROPLY_API_KEY": "optional_drp_key_for_permanent_projects"
+      }
+    }
+  }
+}
+```
+
+Leave `DROPLY_API_KEY` blank to publish instant 1-hour preview links with zero setup (returns a free claim link). Add a key from `droply.so/manage` (Account > Developer) for permanent links, `list_projects`, and `update_project`.
+
 ## Use it in Claude Code
 
 Install the plugin:

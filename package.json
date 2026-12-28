@@ -1,12 +1,15 @@
 {
   "name": "droply-cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "CLI, MCP server, and Claude Code skill for droply.so. Turn HTML files, ZIP websites, PDFs, images, audio, and AI-made pages into shareable HTTPS links at name.droply.page.",
   "type": "module",
-  "bin": { "droply": "skills/droply-publish/scripts/droply.mjs" },
+  "bin": {
+    "droply": "skills/droply-publish/scripts/droply.mjs",
+    "droply-mcp": "bin/droply-mcp.mjs"
+  },
   "engines": { "node": ">=18" },
   "repository": { "type": "git", "url": "git+https://github.com/fcl11/droply-cli.git" },
   "homepage": "https://droply.so",
   "license": "MIT",
-  "keywords": ["droply", "hosting", "deploy", "static-site", "cli", "claude-code", "skill"]
+  "keywords": ["droply", "hosting", "deploy", "static-site", "cli", "mcp", "claude-desktop", "cursor", "claude-code", "skill"]
 }
