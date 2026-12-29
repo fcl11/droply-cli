@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const BASE = (process.env.DROPLY_URL || "https://droply.so").replace(/\/+$/, "");
 const API_KEY = (process.env.DROPLY_API_KEY || "").trim();
@@ -51,6 +51,67 @@ const TOOLS = [
         project: { type: "string", description: "Project name (slug), URL, or ID." },
         html: { type: "string", description: "Updated HTML content." },
         filename: { type: "string", description: "Optional filename, default index.html." },
+      },
+    },
+  },
+  {
+    name: "check_name",
+    description: "Check whether a droply.page address is available before publishing (requires DROPLY_API_KEY env var).",
+    inputSchema: {
+      type: "object",
+      required: ["name"],
+      properties: {
+        name: { type: "string", description: "Desired address without .droply.page." },
+      },
+    },
+  },
+  {
+    name: "get_project_files",
+    description: "Read text source files of an existing droply.so project before editing it (requires DROPLY_API_KEY env var).",
+    inputSchema: {
+      type: "object",
+      required: ["project"],
+      properties: {
+        project: { type: "string", description: "Project name (slug), URL, or ID." },
+        path: { type: "string", description: "Optional single file path to read." },
+      },
+    },
+  },
+  {
+    name: "get_stats",
+    description: "Get views, trend, visitors, referrers, countries, and mobile share for a droply.so project (requires DROPLY_API_KEY env var).",
+    inputSchema: {
+      type: "object",
+      required: ["project"],
+      properties: {
+        project: { type: "string", description: "Project name (slug), URL, or ID." },
+        days: { type: "integer", description: "Days back (1-90, default 14)." },
+      },
+    },
+  },
+  {
+    name: "publish_form",
+    description: "Build and publish an interactive form to a live droply.page link (requires DROPLY_API_KEY env var).",
+    inputSchema: {
+      type: "object",
+      required: ["form"],
+      properties: {
+        form: { type: "object", description: "Form specification with title, fields, layout (classic or cards), and optional logic." },
+        name: { type: "string", description: "Optional address slug." },
+        password: { type: "string", description: "Optional password." },
+      },
+    },
+  },
+  {
+    name: "get_responses",
+    description: "Read submitted responses from a droply.so form (requires DROPLY_API_KEY env var).",
+    inputSchema: {
+      type: "object",
+      required: ["project"],
+      properties: {
+        project: { type: "string", description: "Project name (slug), URL, or ID." },
+        since: { type: "string", description: "Optional ISO timestamp: only answers sent after it." },
+        limit: { type: "integer", description: "Maximum recent answers (1-200, default 50)." },
       },
     },
   },
@@ -133,6 +194,13 @@ async function handleToolCall(name, args = {}) {
     if (!project || !content.trim()) return textResult("project and html are required.", true);
     const filename = typeof args.filename === "string" && args.filename.trim() ? args.filename.trim() : "index.html";
     return callRemoteMcp("/mcp", "update_project", { project, content, filename }, API_KEY);
+  }
+
+  if (["check_name", "get_project_files", "get_stats", "publish_form", "get_responses"].includes(name)) {
+    if (!API_KEY) {
+      return textResult(`Set DROPLY_API_KEY (from droply.so/manage > Account > Developer) to use ${name}.`, true);
+    }
+    return callRemoteMcp("/mcp", name, args, API_KEY);
   }
 
   return textResult(`Unknown tool: ${name}`, true);

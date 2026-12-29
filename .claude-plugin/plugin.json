@@ -1,8 +1,8 @@
 {
   "name": "droply",
   "displayName": "Droply",
-  "version": "0.2.0",
-  "description": "Put a page, site folder or file online and get a shareable link (name.droply.page), without leaving Claude Code. Adds the Droply MCP server and the droply-publish skill.",
+  "version": "1.1.0",
+  "description": "Publish HTML pages, multi-file websites, interactive forms and documents to live droply.page links, read and edit existing projects on the same link, scan for leaked secrets, and inspect traffic stats and form responses right from Claude Code.",
   "author": {
     "name": "Droply",
     "url": "https://droply.so"
@@ -14,9 +14,13 @@
     "deploy",
     "hosting",
     "html",
+    "forms",
+    "analytics",
     "mcp",
     "mcp-server",
     "publish",
+    "preview",
+    "preflight",
     "remote-mcp",
     "share",
     "static-site"

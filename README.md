@@ -29,27 +29,36 @@ Droply is a hosted (remote) MCP server: nothing to install or run. It is listed 
 | --- | --- |
 | Claude Code | `claude mcp add --transport http droply https://droply.so/mcp`, or install the plugin below (it adds the server and the skill) |
 | Claude.ai and Claude Desktop | Settings → Connectors → find Droply, or add a custom connector with `https://droply.so/mcp` |
-| ChatGPT | Settings → Apps & Connectors → add a custom connector with `https://droply.so/mcp` |
+| ChatGPT | Install from the ChatGPT Plugin Directory, or add a custom MCP connector with `https://droply.so/mcp` |
 | Cursor | `~/.cursor/mcp.json`: `{"mcpServers": {"droply": {"url": "https://droply.so/mcp"}}}` |
 | VS Code | `.vscode/mcp.json`: `{"servers": {"droply": {"type": "http", "url": "https://droply.so/mcp"}}}` |
 
-### Tools
+### Tools (v1.1.0, 12 tools + interactive result card)
+
+Supports **MCP Apps** interactive result cards (`text/html;profile=mcp-app`) in Claude and **Apps SDK / Skybridge** cards (`text/html+skybridge`) in ChatGPT, plus automatic pre-launch secret and SEO checks on every publish and update.
 
 | Tool | What it does |
 | --- | --- |
-| `publish` | Publishes a page, document or files and returns the link |
-| `update_project` | Replaces a project's content; the link stays the same |
+| `publish` | Publishes a page, multi-file site, document or files with automatic pre-launch secret check |
+| `check_name` | Checks whether a `name.droply.page` link is available and suggests alternatives |
+| `get_project_files` | Reads a live project's text source files so assistants can make targeted edits |
+| `update_project` | Replaces a project's content on the same link with automatic pre-launch secret check |
 | `list_projects` | Lists your live projects |
 | `get_project` | One project's link, views, access and files |
-| `update_project_settings` | Rename, set or remove a password, hide from search |
+| `update_project_settings` | Rename, set or remove a password, hide from search, comments, client review bar, view-only mode |
+| `get_stats` | Views, trend vs previous period, visitors, referrers, countries, leads, and mobile share |
+| `publish_form` | Builds and publishes an interactive form (classic or guided cards with conditional logic) |
+| `update_form` | Edits an existing form on the same link (keeping earlier answers) or closes/reopens it |
+| `get_responses` | Reads submitted form responses, optionally since an ISO timestamp |
 | `delete_project` | Moves a project to the trash (restorable for 7 days) |
 
 ### Example prompts
 
-- "Make a one-page menu for my café and put it online with Droply."
-- "Publish this HTML as client-preview and protect it with a password."
-- "Update my spring-menu page with the new prices."
-- "Which Droply projects do I have, and how many views do they have?"
+- "Build a one-page portfolio website for a product designer and publish it as a live link."
+- "Create an interactive event RSVP form with dietary options and publish it so guests can reply."
+- "Read the files in my spring-menu Droply project, update the prices, and republish on the same link."
+- "Show the last 14 days of traffic stats for spring-menu."
+- "Check if my-client-preview is available on Droply."
 
 The registry manifest is in [`server.json`](server.json).
 

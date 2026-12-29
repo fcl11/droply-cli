@@ -1,6 +1,6 @@
 {
   "name": "droply",
-  "description": "Publish pages and files to a link with Droply",
+  "description": "Publish HTML pages, multi-file websites, interactive forms and documents to live droply.page links with Droply",
   "owner": {
     "name": "Droply",
     "url": "https://droply.so"
@@ -9,12 +9,14 @@
     {
       "name": "droply",
       "source": "./",
-      "description": "Put a page, site folder or file online and get a shareable link (name.droply.page)",
+      "description": "Publish HTML pages, multi-file websites, interactive forms and documents to live droply.page links, edit on the same URL, scan for leaked secrets, and inspect views and responses",
       "category": "deployment",
       "tags": [
         "hosting",
         "publish",
         "static-site",
+        "forms",
+        "analytics",
         "mcp",
         "share"
       ]
